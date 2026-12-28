@@ -1,0 +1,83 @@
+{
+  "mode": "faithful",
+  "project": "works-and-authors",
+  "baseline": {
+    "seconds": 0.2207,
+    "html_files": 88040,
+    "digest": "71ba3430ef474c408c205b4a863cc6d52cadc0ad5baaea4b3012601eaef7739d"
+  },
+  "scenarios": {
+    "full-int": {
+      "interrupt": {
+        "seconds": 1.4617,
+        "signal_sent": true,
+        "rc": 130,
+        "max_rss_mib": 114.83,
+        "stdout_tail": "warning: Cancelling build safely...\n\n9496 pages completed.\n78544 pages remaining.\n\nBuild state saved successfully.\nRun nift build to continue.\ntime taken: 1.454946 seconds\n"
+      },
+      "failed_manifest_present": true,
+      "failed_manifest_entries": 2,
+      "resume": {
+        "seconds": 9.4814,
+        "rc": 0,
+        "max_rss_mib": 118.36,
+        "stdout_tail": "rebuild causes:\n  \u21b3 previous build was interrupted before this page completed \u2192 78544 files\naffected files: works/OL6436029W, works/OL6449654W, works/OL6997607W, works/OL7749405W, works/OL8054632W  +78539 more\n\ud83d\udce6 78544 files rebuilt successfully\ntime taken: 9.473902 seconds\n"
+      },
+      "output_parity": true,
+      "html_files_after": 88040
+    },
+    "full-term": {
+      "interrupt": {
+        "seconds": 1.4611,
+        "signal_sent": true,
+        "rc": 143,
+        "max_rss_mib": 120.48,
+        "stdout_tail": "warning: Cancelling build safely...\n\n9799 pages completed.\n78241 pages remaining.\n\nBuild state saved successfully.\nRun nift build to continue.\ntime taken: 1.454224 seconds\n"
+      },
+      "failed_manifest_present": true,
+      "failed_manifest_entries": 2,
+      "resume": {
+        "seconds": 9.1788,
+        "rc": 0,
+        "max_rss_mib": 120.48,
+        "stdout_tail": "rebuild causes:\n  \u21b3 previous build was interrupted before this page completed \u2192 78241 files\naffected files: works/OL46397665W, works/OL5481817W, works/OL5928569W, works/OL6258182W, works/OL6449649W  +78236 more\n\ud83d\udce6 78241 files rebuilt successfully\ntime taken: 9.170949 seconds\n"
+      },
+      "output_parity": true,
+      "html_files_after": 88040
+    },
+    "full-kill": {
+      "interrupt": {
+        "seconds": 1.3052,
+        "signal_sent": true,
+        "rc": -9,
+        "max_rss_mib": 121.16,
+        "stdout_tail": ""
+      },
+      "failed_manifest_present": false,
+      "resume": {
+        "seconds": 11.4258,
+        "rc": 0,
+        "max_rss_mib": 167.41,
+        "stdout_tail": "\ud83d\udce6 88040 files built successfully\ntime taken: 11.41429 seconds\n"
+      },
+      "output_parity": true,
+      "html_files_after": 88040
+    },
+    "targeted-int": {
+      "interrupt": {
+        "seconds": 0.351,
+        "signal_sent": false,
+        "rc": 0,
+        "max_rss_mib": 0.0,
+        "stdout_tail": "\ud83d\udce6 all 439 specified files built successfully\ntime taken: 0.340044 seconds\n"
+      },
+      "resume": {
+        "seconds": 0.3256,
+        "rc": 0,
+        "max_rss_mib": 121.18,
+        "stdout_tail": "\ud83d\udce6 all 439 specified files built successfully\ntime taken: 0.323144 seconds\n"
+      },
+      "output_parity": true
+    }
+  }
+}

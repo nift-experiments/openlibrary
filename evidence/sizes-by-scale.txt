@@ -1,0 +1,24 @@
+== 10000
+11314958	/data/projects/ol-faithful-10000/openlibrary/works-and-authors/generated
+36031790	/data/projects/ol-faithful-10000/openlibrary/works-and-authors/public
+10597515	/data/projects/ol-faithful-10000/openlibrary/editions/generated
+23530270	/data/projects/ol-faithful-10000/openlibrary/editions/public
+29792
+375172 /data/projects/ol-faithful-10000/openlibrary/editions/.nift/tracked.json
+700126 /data/projects/ol-faithful-10000/openlibrary/works-and-authors/.nift/tracked.json
+== 100000
+105114371	/data/projects/ol-faithful-100000/openlibrary/works-and-authors/generated
+341805690	/data/projects/ol-faithful-100000/openlibrary/works-and-authors/public
+104508267	/data/projects/ol-faithful-100000/openlibrary/editions/generated
+233745941	/data/projects/ol-faithful-100000/openlibrary/editions/public
+274440
+3809459 /data/projects/ol-faithful-100000/openlibrary/editions/.nift/tracked.json
+6666984 /data/projects/ol-faithful-100000/openlibrary/works-and-authors/.nift/tracked.json
+== 1000000
+989983312	/data/projects/ol-faithful-1000000/openlibrary/works-and-authors/generated
+3227337548	/data/projects/ol-faithful-1000000/openlibrary/works-and-authors/public
+1044960308	/data/projects/ol-faithful-1000000/openlibrary/editions/generated
+2339720268	/data/projects/ol-faithful-1000000/openlibrary/editions/public
+2636378
+37220847 /data/projects/ol-faithful-1000000/openlibrary/editions/.nift/tracked.json
+63024951 /data/projects/ol-faithful-1000000/openlibrary/works-and-authors/.nift/tracked.json

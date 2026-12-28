@@ -1,0 +1,20 @@
+$[d := inject("generated/data/pages/authors.json")]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap page">
+<p class="eyebrow">Catalogue · Authors</p>
+<h1>Authors</h1>
+<p class="lede">$[html_escape(d.count)] author records in the pinned $[html_escape(d.snapshot)] snapshot.</p>
+<p>Author pages preserve names, birth and death dates, biographies, external identifiers and linked works. Use search to find an author by name, alternate name or identifier.</p>
+<p><a class="button" href="/search?family=authors">Search authors</a> <a class="button secondary" href="/works">Browse works</a></p>
+<section class="panel"><h2>Routes</h2><p>Individual author pages are served at <code>/authors/&lt;author-id&gt;</code>, for example <code>/authors/OL3964963A</code>.</p></section>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

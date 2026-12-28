@@ -1,0 +1,20 @@
+$[d := inject("generated/data/pages/works.json")]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap page">
+<p class="eyebrow">Catalogue · Works</p>
+<h1>Works</h1>
+<p class="lede">$[html_escape(d.count)] work records in the pinned $[html_escape(d.snapshot)] snapshot.</p>
+<p>Works are the intellectual works behind published editions. Each work page lists its authors, subjects, identifiers and linked editions. Use the catalogue search to find a work by title, author, subject or identifier.</p>
+<p><a class="button" href="/search">Search works</a> <a class="button secondary" href="/authors">Browse authors</a></p>
+<section class="panel"><h2>Routes</h2><p>Individual work pages are served at <code>/works/&lt;work-id&gt;</code>, for example <code>/works/OL10000030W</code>.</p></section>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

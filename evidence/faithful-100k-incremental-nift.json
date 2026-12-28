@@ -1,0 +1,125 @@
+{
+  "mode": "faithful",
+  "noop": {
+    "works-and-authors": {
+      "samples": [
+        {
+          "seconds": 0.3122,
+          "max_rss_mib": 79.22,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 0.308065 seconds\n"
+        },
+        {
+          "seconds": 0.3101,
+          "max_rss_mib": 79.3,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 0.306351 seconds\n"
+        },
+        {
+          "seconds": 0.3129,
+          "max_rss_mib": 79.34,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 88040 tracked files are up to date\ntime taken: 0.308941 seconds\n"
+        }
+      ],
+      "median_seconds": 0.3122,
+      "median_rss_mib": 79.3
+    },
+    "editions": {
+      "samples": [
+        {
+          "seconds": 0.0594,
+          "max_rss_mib": 19.32,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 48410 tracked files are up to date\ntime taken: 0.057041 seconds\n"
+        },
+        {
+          "seconds": 0.062,
+          "max_rss_mib": 19.12,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 48410 tracked files are up to date\ntime taken: 0.060031 seconds\n"
+        },
+        {
+          "seconds": 0.0559,
+          "max_rss_mib": 19.12,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 48410 tracked files are up to date\ntime taken: 0.053777 seconds\n"
+        }
+      ],
+      "median_seconds": 0.0594,
+      "median_rss_mib": 19.12
+    }
+  },
+  "status": {
+    "works-and-authors": {
+      "median_seconds": 0.2801,
+      "median_rss_mib": 60.03
+    },
+    "editions": {
+      "median_seconds": 0.0555,
+      "median_rss_mib": 19.47
+    }
+  },
+  "edits": {
+    "1": {
+      "seconds": 0.5051,
+      "max_rss_mib": 108.3,
+      "rebuilt": 1,
+      "stdout_tail": "built works/OL5727789W\n    \u21b3 dependency changed: generated/data/records/works/789/OL5727789W.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.499204 seconds\n",
+      "total_seconds": 0.5052,
+      "revert": {
+        "seconds": 0.5092,
+        "max_rss_mib": 108.61,
+        "rebuilt": 1,
+        "stdout_tail": "built works/OL5727789W\n    \u21b3 dependency changed: generated/data/records/works/789/OL5727789W.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.502777 seconds\n"
+      }
+    },
+    "10": {
+      "seconds": 0.4393,
+      "max_rss_mib": 105.09,
+      "rebuilt": 10,
+      "stdout_tail": "/data/records/works/549/OL33087549W.json\nbuilt works/OL42373653W\n    \u21b3 dependency changed: generated/data/records/works/653/OL42373653W.json\nbuilt works/OL24236514W\n    \u21b3 dependency changed: generated/data/records/works/514/OL24236514W.json\nbuilt works/OL27659361W\n    \u21b3 dependency changed: generated/data/records/works/361/OL27659361W.json\nbuilt works/OL37619405W\n    \u21b3 dependency changed: generated/data/records/works/405/OL37619405W.json\nbuilt works/OL6277978W\n    \u21b3 dependency changed: generated/data/records/works/978/OL6277978W.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 0.432277 seconds\n",
+      "total_seconds": 0.4395,
+      "revert": {
+        "seconds": 0.425,
+        "max_rss_mib": 112.55,
+        "rebuilt": 10,
+        "stdout_tail": "/data/records/works/549/OL33087549W.json\nbuilt works/OL42373653W\n    \u21b3 dependency changed: generated/data/records/works/653/OL42373653W.json\nbuilt works/OL24236514W\n    \u21b3 dependency changed: generated/data/records/works/514/OL24236514W.json\nbuilt works/OL27659361W\n    \u21b3 dependency changed: generated/data/records/works/361/OL27659361W.json\nbuilt works/OL37619405W\n    \u21b3 dependency changed: generated/data/records/works/405/OL37619405W.json\nbuilt works/OL6277978W\n    \u21b3 dependency changed: generated/data/records/works/978/OL6277978W.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 0.417839 seconds\n"
+      }
+    },
+    "100": {
+      "seconds": 0.4512,
+      "max_rss_mib": 105.45,
+      "rebuilt": 100,
+      "stdout_tail": " file\n  \u21b3 dependency changed: generated/data/records/works/959/OL40911959W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/964/OL423964W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/978/OL20061978W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/981/OL40059981W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/983/OL21806983W.json \u2192 1 file\naffected files: works/OL10874289W, works/OL1248952W, works/OL25655664W, works/OL35937415W, works/OL43775566W  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 0.443221 seconds\n",
+      "total_seconds": 0.4518,
+      "revert": {
+        "seconds": 0.4415,
+        "max_rss_mib": 106.98,
+        "rebuilt": 100,
+        "stdout_tail": " file\n  \u21b3 dependency changed: generated/data/records/works/959/OL40911959W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/964/OL423964W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/978/OL20061978W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/981/OL40059981W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/983/OL21806983W.json \u2192 1 file\naffected files: works/OL10874289W, works/OL1248952W, works/OL25655664W, works/OL35937415W, works/OL43775566W  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 0.435012 seconds\n"
+      }
+    },
+    "1000": {
+      "seconds": 0.558,
+      "max_rss_mib": 106.42,
+      "rebuilt": 1000,
+      "stdout_tail": "ile\n  \u21b3 dependency changed: generated/data/records/works/993/OL41931993W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/994/OL35429994W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/997/OL17326997W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/998/OL8586998W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/999/OL45435999W.json \u2192 1 file\naffected files: works/OL10564786W, works/OL1133160W, works/OL1248952W, works/OL15933116W, works/OL15967544W  +995 more\n\ud83d\udce6 1000 files rebuilt successfully\ntime taken: 0.549865 seconds\n",
+      "total_seconds": 0.5602,
+      "revert": {
+        "seconds": 0.5485,
+        "max_rss_mib": 107.25,
+        "rebuilt": 1000,
+        "stdout_tail": "ile\n  \u21b3 dependency changed: generated/data/records/works/993/OL41931993W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/994/OL35429994W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/997/OL17326997W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/998/OL8586998W.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/works/999/OL45435999W.json \u2192 1 file\naffected files: works/OL10564786W, works/OL1133160W, works/OL1248952W, works/OL15933116W, works/OL15967544W  +995 more\n\ud83d\udce6 1000 files rebuilt successfully\ntime taken: 0.542041 seconds\n"
+      }
+    }
+  },
+  "targeted_edit": {
+    "1": {
+      "seconds": 0.146,
+      "max_rss_mib": 61.96,
+      "rebuilt": null,
+      "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.141187 seconds\n"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+$[d := inject("generated/data/pages/search.json")]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap page">
+<p class="eyebrow">Catalogue search</p>
+<h1>Search the catalogue</h1>
+<p class="lede">Search works, authors and editions from the pinned $[html_escape(d.snapshot)] snapshot.</p>
+<form class="search-page-form" action="/search" method="get" role="search"><label for="q">Search terms</label><input id="q" name="q" type="search" placeholder="Title, author, subject, ISBN…" autocomplete="off"><label for="family">Record family</label><select id="family" name="family"><option value="">All</option><option value="works">Works</option><option value="authors">Authors</option><option value="books">Editions</option></select><button type="submit">Search</button></form>
+<p class="note" id="search-status" role="status">Enter a query to search the catalogue. Record pages remain directly accessible without JavaScript.</p>
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<script src="@path('public/assets/search.js')"></script>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

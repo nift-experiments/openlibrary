@@ -1,0 +1,21 @@
+$[d := inject("generated/data/pages/about.json")]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap page">
+<p class="eyebrow">Independent experiment</p>
+<h1>About this migration</h1>
+<p class="lede">A faithful static migration of public Open Library bibliographic metadata, built with official Nift v4.24.0 for the Nift Labs migration programme.</p>
+<section class="panel"><h2>Scope</h2><p>This site publishes $[html_escape(d.works)] work pages, $[html_escape(d.authors)] author pages and $[html_escape(d.editions)] edition pages from the pinned Open Library bulk snapshot dated $[html_escape(d.snapshot)]. Records retain their canonical Open Library identifiers and public URL conventions.</p><p>It is <strong>not</strong> an official Open Library website and is not affiliated with or endorsed by Open Library or the Internet Archive.</p></section>
+<section class="panel"><h2>Architecture</h2><p>The catalogue is split across two independent Nift projects: <code>works-and-authors</code> generates <code>/works/…</code> and <code>/authors/…</code>; <code>editions</code> generates <code>/books/…</code>. A unified serving layer routes requests to the correct project output, serves the local search API and handles redirects. Cross-catalogue links preserve upstream identifiers.</p></section>
+<section class="panel"><h2>What is excluded</h2><p>Cover images, borrowable book contents, accounts, editing, reading lists, ratings, reviews and live availability remain the responsibility of the existing Open Library platform. Metadata is reproduced for research and attribution.</p></section>
+<section class="panel"><h2>Method</h2><p>Raw monthly dumps are streamed, normalised and prepared into per-record contexts by a deterministic Go preparation engine. Nift renders every record page from those contexts. Search is a separate local SQLite FTS5 index built from the same pinned snapshot.</p></section>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

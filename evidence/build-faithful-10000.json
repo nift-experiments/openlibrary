@@ -1,0 +1,148 @@
+{
+  "mode": "faithful",
+  "cold": true,
+  "seconds": 13.7576,
+  "stages": {
+    "prepare": 9.8112,
+    "nift_build": 1.8752,
+    "search_build": 1.5932,
+    "sitemaps": 0.4759
+  },
+  "detail": {
+    "prepare": {
+      "label": "prepare",
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/ol-faithful-10000/openlibrary/tools/prepare.py",
+        "--raw",
+        "/data/subsets/10000",
+        "--redirects-dir",
+        "/data/raw/ol_dump_2026-11-30",
+        "--mode",
+        "faithful",
+        "--workers",
+        "8",
+        "--bucket-workers",
+        "4"
+      ],
+      "cwd": "/data/projects/ol-faithful-10000/openlibrary",
+      "rc": 0,
+      "seconds": 9.8112,
+      "stdout_tail": "",
+      "stderr_tail": "[prepare] root=/data/projects/ol-faithful-10000/openlibrary mode=faithful raw=/data/subsets/10000 workers=8 bucket-workers=4\n[prepare] authors raw=5524 prepared=5524 (0.1s)\n[prepare] works raw=3711 links=4045 missing-author=0 (0.1s)\n[prepare] editions raw=4883 work-links=4744 author-links=5163 missing-work=0 missing-author=0 (0.1s)\n[prepare] work/edition buckets done (0.6s)\n[prepare] author buckets done (0.3s)\n[prepare] complete: works=3711 authors=5524 editions=4883 total=9.7s\n",
+      "user_s": 24.6,
+      "system_s": 1.51,
+      "max_rss_kib": 1716856,
+      "fs_inputs": 0,
+      "fs_outputs": 188944,
+      "minor_faults": 456979,
+      "major_faults": 0,
+      "voluntary_ctx": 13957,
+      "involuntary_ctx": 1300,
+      "swaps": 0,
+      "max_rss_mib": 1676.62
+    },
+    "nift_build": {
+      "seconds": 1.8752,
+      "projects": [
+        {
+          "label": "nift:works-and-authors",
+          "command": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/data/projects/ol-faithful-10000/openlibrary/works-and-authors",
+          "rc": 0,
+          "seconds": 1.0904,
+          "stdout_tail": "\ud83d\udce6 9242 files built successfully\ntime taken: 1.086508 seconds\n",
+          "stderr_tail": "",
+          "user_s": 6.64,
+          "system_s": 1.22,
+          "max_rss_kib": 17884,
+          "fs_inputs": 0,
+          "fs_outputs": 164328,
+          "minor_faults": 3319,
+          "major_faults": 0,
+          "voluntary_ctx": 6456,
+          "involuntary_ctx": 334,
+          "swaps": 0,
+          "max_rss_mib": 17.46
+        },
+        {
+          "label": "nift:editions",
+          "command": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/data/projects/ol-faithful-10000/openlibrary/editions",
+          "rc": 0,
+          "seconds": 0.7842,
+          "stdout_tail": "\ud83d\udce6 4884 files built successfully\ntime taken: 0.780598 seconds\n",
+          "stderr_tail": "",
+          "user_s": 4.86,
+          "system_s": 0.73,
+          "max_rss_kib": 14768,
+          "fs_inputs": 0,
+          "fs_outputs": 116440,
+          "minor_faults": 2067,
+          "major_faults": 0,
+          "voluntary_ctx": 3432,
+          "involuntary_ctx": 255,
+          "swaps": 0,
+          "max_rss_mib": 14.42
+        }
+      ],
+      "max_rss_mib": 17.46
+    },
+    "search_build": {
+      "label": "search_build",
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/ol-faithful-10000/openlibrary/tools/build_search.py",
+        "--shards",
+        "8"
+      ],
+      "cwd": "/data/projects/ol-faithful-10000/openlibrary",
+      "rc": 0,
+      "seconds": 1.5932,
+      "stdout_tail": "[search] works: 3711 rows in 0.2s\n[search] authors: 5524 rows in 0.2s\n[search] books: 4883 rows in 0.6s\n{\n  \"families\": {\n    \"works\": 3711,\n    \"authors\": 5524,\n    \"books\": 4883\n  },\n  \"seconds\": 1.555\n}\n",
+      "stderr_tail": "",
+      "user_s": 0.66,
+      "system_s": 0.11,
+      "max_rss_kib": 33152,
+      "fs_inputs": 0,
+      "fs_outputs": 228536,
+      "minor_faults": 7819,
+      "major_faults": 0,
+      "voluntary_ctx": 873,
+      "involuntary_ctx": 1,
+      "swaps": 0,
+      "max_rss_mib": 32.38
+    },
+    "sitemaps": {
+      "label": "sitemaps",
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/ol-faithful-10000/openlibrary/tools/build_sitemaps.py"
+      ],
+      "cwd": "/data/projects/ol-faithful-10000/openlibrary",
+      "rc": 0,
+      "seconds": 0.4759,
+      "stdout_tail": "{\n  \"urls\": 14126,\n  \"parts\": 769,\n  \"buckets\": 768,\n  \"seconds\": 0.444,\n  \"generated\": \"2026-12-28T19:42:58Z\"\n}\n",
+      "stderr_tail": "",
+      "user_s": 0.37,
+      "system_s": 0.09,
+      "max_rss_kib": 17536,
+      "fs_inputs": 0,
+      "fs_outputs": 6320,
+      "minor_faults": 3395,
+      "major_faults": 0,
+      "voluntary_ctx": 1,
+      "involuntary_ctx": 1,
+      "swaps": 0,
+      "max_rss_mib": 17.12
+    }
+  }
+}

@@ -1,0 +1,14 @@
+$[parts := page.name.split("/")]$[fam := parts[0]]$[id := parts[1]]$[sh := id.substr(id.length() - 4, 3)]$[p := "generated/data/records/" + fam + "/" + sh + "/" + id + ".json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap">
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

@@ -1,0 +1,236 @@
+{
+  "mode": "faithful",
+  "cases": {
+    "home": {
+      "project": "works-and-authors",
+      "targets": 1,
+      "samples": [
+        {
+          "seconds": 0.0129,
+          "max_rss_mib": 11.75,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0127,
+          "max_rss_mib": 11.88,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0121,
+          "max_rss_mib": 11.88,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0113,
+          "max_rss_mib": 12.12,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0196,
+          "max_rss_mib": 11.88,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0127,
+      "median_rss_mib": 11.88
+    },
+    "work_1": {
+      "project": "works-and-authors",
+      "targets": 1,
+      "samples": [
+        {
+          "seconds": 0.0156,
+          "max_rss_mib": 10.88,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0105,
+          "max_rss_mib": 10.62,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0116,
+          "max_rss_mib": 10.62,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0115,
+          "max_rss_mib": 10.62,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0098,
+          "max_rss_mib": 10.75,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0115,
+      "median_rss_mib": 10.62
+    },
+    "author_1": {
+      "project": "works-and-authors",
+      "targets": 1,
+      "samples": [
+        {
+          "seconds": 0.0106,
+          "max_rss_mib": 10.75,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0168,
+          "max_rss_mib": 10.88,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0085,
+          "max_rss_mib": 10.62,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0091,
+          "max_rss_mib": 10.62,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0099,
+          "max_rss_mib": 10.75,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0099,
+      "median_rss_mib": 10.75
+    },
+    "edition_1": {
+      "project": "editions",
+      "targets": 1,
+      "samples": [
+        {
+          "seconds": 0.0073,
+          "max_rss_mib": 9.12,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0094,
+          "max_rss_mib": 9.0,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0078,
+          "max_rss_mib": 9.25,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0083,
+          "max_rss_mib": 9.12,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0081,
+          "max_rss_mib": 9.0,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0081,
+      "median_rss_mib": 9.12
+    },
+    "work_10": {
+      "project": "works-and-authors",
+      "targets": 10,
+      "samples": [
+        {
+          "seconds": 0.0174,
+          "max_rss_mib": 10.75,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0178,
+          "max_rss_mib": 10.62,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0164,
+          "max_rss_mib": 10.62,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0175,
+          "max_rss_mib": 10.75,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0204,
+          "max_rss_mib": 10.62,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0175,
+      "median_rss_mib": 10.62
+    },
+    "work_100": {
+      "project": "works-and-authors",
+      "targets": 100,
+      "samples": [
+        {
+          "seconds": 0.0825,
+          "max_rss_mib": 11.0,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0857,
+          "max_rss_mib": 11.65,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0844,
+          "max_rss_mib": 10.88,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0856,
+          "max_rss_mib": 10.88,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0876,
+          "max_rss_mib": 11.0,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0856,
+      "median_rss_mib": 11.0
+    },
+    "work_1000": {
+      "project": "works-and-authors",
+      "targets": 1000,
+      "samples": [
+        {
+          "seconds": 0.7504,
+          "max_rss_mib": 12.76,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.7828,
+          "max_rss_mib": 12.01,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.7598,
+          "max_rss_mib": 12.13,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.7703,
+          "max_rss_mib": 12.15,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.7765,
+          "max_rss_mib": 11.91,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.7703,
+      "median_rss_mib": 12.13
+    }
+  }
+}

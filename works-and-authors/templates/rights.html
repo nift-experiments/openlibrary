@@ -1,0 +1,21 @@
+$[d := inject("generated/data/pages/rights.json")]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap page">
+<p class="eyebrow">Open metadata</p>
+<h1>Data, rights and attribution</h1>
+<p class="lede">This is an independent experimental migration of public Open Library metadata, not an official Open Library publication.</p>
+<section class="panel"><h2>Source data</h2><p>Bibliographic metadata originates from Open Library's public monthly bulk data dumps published by the Internet Archive. The pinned snapshot is dated $[html_escape(d.snapshot)]. Open Library code is licensed under the GNU Affero General Public License v3.0 or later; this experiment's code is AGPL-3.0-or-later with attribution preserved.</p></section>
+<section class="panel"><h2>Metadata and media</h2><p>Record metadata is reproduced from the public dumps. Cover images, scanned book contents, borrowable files and other media binaries are not downloaded, stored, redistributed or hotlinked. Cover metadata identifiers are retained as text only. Where a record identifies an upstream source record or Internet Archive item, that identifier is shown as provenance metadata.</p></section>
+<section class="panel"><h2>No affiliation</h2><p>Nift Labs is independent of Open Library and the Internet Archive. Names are used for attribution and identification of the source catalogue. This project does not imply endorsement, partnership or official status.</p></section>
+<section class="panel"><h2>Corrections</h2><p>For authoritative current information, consult the upstream record link on each page or openlibrary.org. This experiment publishes a pinned snapshot and is not a live editing platform.</p></section>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

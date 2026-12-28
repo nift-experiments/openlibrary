@@ -1,0 +1,62 @@
+$[parts := page.name.split("/")]$[fam := parts[0]]$[id := parts[1]]$[sh := id.substr(id.length() - 4, 3)]$[p := "generated/data/records/" + fam + "/" + sh + "/" + id + ".json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body class="record-page">
+@input('templates/partials/header.html')
+<main id="main" class="wrap page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Open Library</a><span aria-hidden="true">/</span><a href="/works">Works</a><span aria-hidden="true">/</span><span aria-current="page">$[html_escape(d.id)]</span></nav>
+<article class="record">
+<header class="record-head">
+  <p class="kicker">Work · $[html_escape(d.id)]</p>
+  <h1>$[html_escape(d.title)]</h1>
+  @if(d.subtitle){<p class="subtitle">$[html_escape(d.subtitle)]</p>}
+  @if(d.authors){<p class="byline">By @for(a : d.authors){<span class="author">@if(a.url){<a href="$[attr_escape(a.url)]">$[html_escape(a.name)]</a>} else {$[html_escape(a.name)]}</span>}</p>}
+  @if(d.first_publish_date){<p class="record-meta"><span>First published $[html_escape(d.first_publish_date)]</span><span>$[html_escape(d.edition_count)] linked editions</span></p>}
+</header>
+<div class="record-layout">
+<div class="record-main">
+  @if(d.description){<section class="panel"><h2>Description</h2><p class="prose">$[html_escape(d.description)]</p></section>}
+  @if(d.subjects){<section class="panel"><h2>Subjects</h2><ul class="tag-list">@for(s : d.subjects){<li><a href="/search?q=$[attr_escape(s)]">$[html_escape(s)]</a></li>}</ul></section>}
+  @if(d.subject_places){<section class="panel"><h2>Places</h2><ul class="tag-list">@for(s : d.subject_places){<li><a href="/search?q=$[attr_escape(s)]">$[html_escape(s)]</a></li>}</ul></section>}
+  @if(d.subject_people){<section class="panel"><h2>People</h2><ul class="tag-list">@for(s : d.subject_people){<li><a href="/search?q=$[attr_escape(s)]">$[html_escape(s)]</a></li>}</ul></section>}
+  @if(d.subject_times){<section class="panel"><h2>Time periods</h2><ul class="tag-list">@for(s : d.subject_times){<li><a href="/search?q=$[attr_escape(s)]">$[html_escape(s)]</a></li>}</ul></section>}
+  @if(d.genres){<section class="panel"><h2>Genres</h2><ul class="tag-list">@for(s : d.genres){<li>$[html_escape(s)]</li>}</ul></section>}
+  @if(d.content_formats){<section class="panel"><h2>Content formats</h2><ul class="tag-list">@for(s : d.content_formats){<li>$[html_escape(s)]</li>}</ul></section>}
+  @if(d.literary_forms){<section class="panel"><h2>Literary forms</h2><ul class="tag-list">@for(s : d.literary_forms){<li>$[html_escape(s)]</li>}</ul></section>}
+  @if(d.first_sentence){<section class="panel"><h2>First sentence</h2><p class="prose">$[html_escape(d.first_sentence)]</p></section>}
+  @if(d.excerpts){<section class="panel"><h2>Excerpts</h2>@for(s : d.excerpts){<p class="prose">$[html_escape(s)]</p>}</section>}
+  @if(d.table_of_contents){<section class="panel"><h2>Table of contents</h2><ol class="toc">@for(s : d.table_of_contents){<li>$[html_escape(s)]</li>}</ol></section>}
+  <section class="panel"><h2>Editions</h2>
+    @if(d.editions){
+    <div class="edition-list">
+      @for(e : d.editions){
+      <article class="edition-card">
+        <h3><a href="$[attr_escape(e.url)]">$[html_escape(e.title)]</a></h3>
+        @if(e.subtitle){<p class="subtitle">$[html_escape(e.subtitle)]</p>}
+        <p class="edition-meta">@if(e.publish_date){<span>$[html_escape(e.publish_date)]</span>}@if(e.publishers){<span>$[html_escape(e.publishers.join(", "))]</span>}@if(e.pagination){<span>$[html_escape(e.pagination)]</span>}@if(e.physical_format){<span>$[html_escape(e.physical_format)]</span>}</p>
+        @if(e.isbn_13){<p class="fine">ISBN-13: $[html_escape(e.isbn_13.join(", "))]</p>}
+      </article>
+      }
+    </div>
+    } else {<p>No editions are linked to this work in the pinned snapshot.</p>}
+  </section>
+</div>
+<aside class="record-aside">
+  <section class="panel"><h2>Identifiers</h2>
+    @if(d.identifier_rows){<dl class="facts-list">@for(r : d.identifier_rows){<dt>$[html_escape(r.label)]</dt><dd>$[html_escape(r.values.join(", "))]</dd>}</dl>} else {<p class="muted">No identifiers recorded.</p>}
+  </section>
+  @if(d.covers){<section class="panel"><h2>Cover metadata</h2><p class="fine">Cover identifiers: $[html_escape(d.covers.join(", "))]. Cover images are not downloaded or hotlinked.</p></section>}
+  @if(d.links){<section class="panel"><h2>Links</h2><ul class="link-list">@for(l : d.links){<li><a href="$[attr_escape(l.url)]" rel="noopener noreferrer">$[html_escape(l.title)]</a></li>}</ul></section>}
+  @if(d.extra_rows){<section class="panel"><h2>Additional metadata</h2><dl class="facts-list">@for(r : d.extra_rows){<dt>$[html_escape(r.label)]</dt><dd>$[html_escape(r.values.join("; "))]</dd>}</dl></section>}
+  <section class="panel source-panel"><h2>Source &amp; provenance</h2><dl class="facts-list"><dt>Open Library record</dt><dd><a href="$[attr_escape(d.upstream)]" rel="noopener noreferrer">$[html_escape(d.key)]</a></dd>@if(d.revision){<dt>Revision</dt><dd>$[html_escape(d.revision)]</dd>}@if(d.last_modified){<dt>Last modified</dt><dd>$[html_escape(d.last_modified)]</dd>}</dl><p class="fine">Experimental static representation of public Open Library metadata. Not an official Open Library page.</p></section>
+</aside>
+</div>
+</article>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

@@ -1,0 +1,21 @@
+$[d := inject("generated/data/pages/developers.json")]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap page">
+<p class="eyebrow">For developers and researchers</p>
+<h1>Developer notes and routes</h1>
+<p class="lede">Static pages, a canonical route inventory and a local search API for the migrated Open Library snapshot.</p>
+<section class="panel"><h2>Route structure</h2><dl class="facts-list"><dt>Home</dt><dd><code>/</code></dd><dt>Works index</dt><dd><code>/works</code></dd><dt>Author index</dt><dd><code>/authors</code></dd><dt>Edition index</dt><dd><code>/books</code></dd><dt>Work record</dt><dd><code>/works/&lt;work-id&gt;</code></dd><dt>Author record</dt><dd><code>/authors/&lt;author-id&gt;</code></dd><dt>Edition record</dt><dd><code>/books/&lt;edition-id&gt;</code></dd><dt>Search</dt><dd><code>/search?q=…&amp;family=works|authors|books&amp;page=…</code></dd><dt>Search API</dt><dd><code>/api/search?q=…</code></dd><dt>Sitemaps</dt><dd><code>/sitemap-index.xml</code></dd></dl></section>
+<section class="panel"><h2>Two-project architecture</h2><p><code>works-and-authors</code> owns <code>/works/…</code> and <code>/authors/…</code>; <code>editions</code> owns <code>/books/…</code>. Each has its own configuration, tracked-page registry and generated output. The unified serving layer routes requests by canonical prefix without copying output trees.</p></section>
+<section class="panel"><h2>Search API</h2><p>The search service queries a local SQLite FTS5 index. Parameters: <code>q</code>, <code>family</code> (works, authors, books), <code>page</code>, <code>per_page</code>. Record pages are directly browsable without JavaScript; search is a progressive enhancement.</p></section>
+<section class="panel"><h2>Publication</h2><p>Pages are composed with Nift v4.24.0 from prepared contexts. Snapshot $[html_escape(d.snapshot)]: $[html_escape(d.works)] works, $[html_escape(d.authors)] authors, $[html_escape(d.editions)] editions. This experiment is unofficial and not affiliated with Open Library.</p></section>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

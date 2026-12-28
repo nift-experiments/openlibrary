@@ -1,0 +1,43 @@
+$[parts := page.name.split("/")]$[fam := parts[0]]$[id := parts[1]]$[sh := id.substr(id.length() - 4, 3)]$[p := "generated/data/records/" + fam + "/" + sh + "/" + id + ".json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body class="record-page">
+@input('templates/partials/header.html')
+<main id="main" class="wrap page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Open Library</a><span aria-hidden="true">/</span><a href="/authors">Authors</a><span aria-hidden="true">/</span><span aria-current="page">$[html_escape(d.id)]</span></nav>
+<article class="record">
+<header class="record-head">
+  <p class="kicker">Author · $[html_escape(d.id)]</p>
+  <h1>$[html_escape(d.name)]</h1>
+  @if(d.personal_name){<p class="subtitle">$[html_escape(d.personal_name)]</p>}
+  <p class="record-meta">@if(d.birth_date){<span>Born $[html_escape(d.birth_date)]</span>}@if(d.death_date){<span>Died $[html_escape(d.death_date)]</span>}@if(d.date){<span>$[html_escape(d.date)]</span>}<span>$[html_escape(d.work_count)] linked works</span></p>
+</header>
+<div class="record-layout">
+<div class="record-main">
+  @if(d.bio){<section class="panel"><h2>Biography</h2><p class="prose">$[html_escape(d.bio)]</p></section>}
+  @if(d.alternate_names){<section class="panel"><h2>Alternate names</h2><ul class="tag-list">@for(s : d.alternate_names){<li><a href="/search?q=$[attr_escape(s)]">$[html_escape(s)]</a></li>}</ul></section>}
+  <section class="panel"><h2>Works</h2>
+    @if(d.works){
+    <ul class="works-list">@for(w : d.works){<li>@if(w.url){<a href="$[attr_escape(w.url)]">$[html_escape(w.title)]</a>} else {$[html_escape(w.title)]}@if(w.year){ <span class="muted">$[html_escape(w.year)]</span>}</li>}</ul>
+    } else {<p>No linked works in the pinned snapshot.</p>}
+  </section>
+</div>
+<aside class="record-aside">
+  <section class="panel"><h2>Names &amp; dates</h2><dl class="facts-list">@if(d.fuller_name){<dt>Fuller name</dt><dd>$[html_escape(d.fuller_name)]</dd>}@if(d.birth_date){<dt>Birth date</dt><dd>$[html_escape(d.birth_date)]</dd>}@if(d.death_date){<dt>Death date</dt><dd>$[html_escape(d.death_date)]</dd>}@if(d.entity_type){<dt>Entity type</dt><dd>$[html_escape(d.entity_type)]</dd>}@if(d.title){<dt>Title</dt><dd>$[html_escape(d.title)]</dd>}@if(d.numeration){<dt>Numeration</dt><dd>$[html_escape(d.numeration)]</dd>}</dl></section>
+  @if(d.identifier_rows){<section class="panel"><h2>Identifiers</h2><dl class="facts-list">@for(r : d.identifier_rows){<dt>$[html_escape(r.label)]</dt><dd>$[html_escape(r.values.join(", "))]</dd>}</dl></section>}
+  @if(d.wikipedia){<section class="panel"><h2>External links</h2><ul class="link-list"><li><a href="$[attr_escape(d.wikipedia)]" rel="noopener noreferrer">Wikipedia</a></li>@if(d.links){@for(l : d.links){<li><a href="$[attr_escape(l.url)]" rel="noopener noreferrer">$[html_escape(l.title)]</a></li>}}</ul></section>} else {@if(d.links){<section class="panel"><h2>External links</h2><ul class="link-list">@for(l : d.links){<li><a href="$[attr_escape(l.url)]" rel="noopener noreferrer">$[html_escape(l.title)]</a></li>}</ul></section>}}
+  @if(d.photos){<section class="panel"><h2>Photo metadata</h2><p class="fine">Photo identifiers: $[html_escape(d.photos.join(", "))]. Images are not downloaded or hotlinked.</p></section>}
+  @if(d.source_records){<section class="panel"><h2>Source records</h2><ul class="plain-list">@for(s : d.source_records){<li>$[html_escape(s)]</li>}</ul></section>}
+  @if(d.extra_rows){<section class="panel"><h2>Additional metadata</h2><dl class="facts-list">@for(r : d.extra_rows){<dt>$[html_escape(r.label)]</dt><dd>$[html_escape(r.values.join("; "))]</dd>}</dl></section>}
+  <section class="panel source-panel"><h2>Source &amp; provenance</h2><dl class="facts-list"><dt>Open Library record</dt><dd><a href="$[attr_escape(d.upstream)]" rel="noopener noreferrer">$[html_escape(d.key)]</a></dd>@if(d.revision){<dt>Revision</dt><dd>$[html_escape(d.revision)]</dd>}@if(d.last_modified){<dt>Last modified</dt><dd>$[html_escape(d.last_modified)]</dd>}</dl><p class="fine">Experimental static representation of public Open Library metadata. Not an official Open Library page.</p></section>
+</aside>
+</div>
+</article>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

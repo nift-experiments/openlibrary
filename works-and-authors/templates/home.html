@@ -1,0 +1,37 @@
+$[d := inject("generated/data/pages/index.json")]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body class="home-page">
+@input('templates/partials/header.html')
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">Open Library catalogue · Nift static migration experiment</p>
+    <h1>$[html_escape(d.works)] works. $[html_escape(d.editions)] editions. $[html_escape(d.authors)] authors.</h1>
+    <p class="lede">A faithful, static migration of public Open Library bibliographic metadata from the pinned $[html_escape(d.snapshot)] bulk data snapshot. Works, authors and editions live in two independent Nift projects behind one cohesive catalogue.</p>
+    <form class="hero-search" action="/search" method="get" role="search"><label class="visually-hidden" for="q">Search the catalogue</label><input id="q" name="q" type="search" placeholder="Search titles, authors, subjects, ISBNs…" autocomplete="off"><button type="submit">Search</button></form>
+    <p class="hero-note">Independent experiment. Not affiliated with Open Library or the Internet Archive.</p>
+  </div>
+  <figure class="stat-plate" aria-label="Catalogue snapshot summary">
+    <div class="plate-head"><span>PINNED SNAPSHOT</span><span>$[html_escape(d.snapshot)]</span></div>
+    <div class="plate-row"><a href="/works"><strong>$[html_escape(d.works)]</strong><span>works</span></a></div>
+    <div class="plate-row"><a href="/books"><strong>$[html_escape(d.editions)]</strong><span>editions</span></a></div>
+    <div class="plate-row"><a href="/authors"><strong>$[html_escape(d.authors)]</strong><span>authors</span></a></div>
+    <div class="plate-foot">$[html_escape(d.total_records)] canonical record pages across two independent Nift projects.</div>
+  </figure>
+</div></section>
+<section class="wrap section">
+  <div class="cards">
+    <article class="panel"><p class="eyebrow">Works &amp; authors</p><h2>Bibliographic works</h2><p>Works pages link their authors and known editions. Author pages preserve names, dates, biographies and linked works.</p><p><a href="/works">Browse works index</a> · <a href="/authors">Browse authors index</a></p></article>
+    <article class="panel"><p class="eyebrow">Editions</p><h2>Published editions</h2><p>Edition records preserve publishers, dates, pagination, ISBNs, languages, subjects, source records and Internet Archive identifiers.</p><p><a href="/books">Browse editions index</a></p></article>
+    <article class="panel"><p class="eyebrow">Provenance</p><h2>Open metadata</h2><p>Built from Open Library's official monthly bulk dumps. No cover images, borrowable book files or live production pages were downloaded.</p><p><a href="/rights">Rights and attribution</a> · <a href="/about">About this experiment</a></p></article>
+  </div>
+</section>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>
