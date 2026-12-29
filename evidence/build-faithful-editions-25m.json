@@ -1,0 +1,126 @@
+{
+  "mode": "faithful",
+  "cold": true,
+  "seconds": 2745.4128,
+  "stages": {
+    "prepare": 1089.0896,
+    "nift_build": 1536.1297,
+    "search_build": 111.3365,
+    "sitemaps": 8.8059
+  },
+  "detail": {
+    "prepare": {
+      "label": "prepare",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/loop/projects/ol-faithful-ed/openlibrary/tools/prepare.py",
+        "--raw",
+        "/data/subsets/25000000",
+        "--redirects-dir",
+        "/data/raw/ol_dump_2026-11-30",
+        "--projects",
+        "editions",
+        "--mode",
+        "faithful",
+        "--workers",
+        "8",
+        "--bucket-workers",
+        "8"
+      ],
+      "cwd": "/mnt/loop/projects/ol-faithful-ed/openlibrary",
+      "rc": 0,
+      "seconds": 1089.0896,
+      "stdout_tail": "",
+      "stderr_tail": "[prepare] root=/mnt/loop/projects/ol-faithful-ed/openlibrary mode=faithful raw=/data/subsets/25000000 workers=8 bucket-workers=8\n[prepare] snapshot redirect/delete maps loaded (0.94s)\n[prepare] authors raw=7464775 prepared=7464775 (74.8s)\n[prepare] works raw=8965195 links=9721229 missing-author=15 (141.3s)\n[prepare] editions raw=12205092 work-links=11842799 author-links=12555138 missing-work=0 missing-author=84 (374.5s)\n[prepare] work/edition buckets done (490.6s)\n[prepare] author buckets done (0.0s)\n[prepare] complete: works=0 authors=0 editions=12205092 total=1087.5s\n",
+      "user_s": 3988.27,
+      "system_s": 681.3,
+      "max_rss_kib": 13828004,
+      "fs_inputs": 78235216,
+      "fs_outputs": 143885824,
+      "minor_faults": 6411041,
+      "major_faults": 5190,
+      "voluntary_ctx": 21079552,
+      "involuntary_ctx": 1886051,
+      "swaps": 0,
+      "max_rss_mib": 13503.91
+    },
+    "nift_build": {
+      "seconds": 1536.1297,
+      "projects": [
+        {
+          "label": "nift:editions",
+          "command": [
+            "/root/bin/nift-4.24.0",
+            "build",
+            "--all"
+          ],
+          "cwd": "/mnt/loop/projects/ol-faithful-ed/openlibrary/editions",
+          "rc": 0,
+          "seconds": 1536.1113,
+          "stdout_tail": "\ud83d\udce6 12205093 files built successfully\ntime taken: 1535.650628 seconds\n",
+          "stderr_tail": "",
+          "user_s": 3532.12,
+          "system_s": 1638.59,
+          "max_rss_kib": 9970164,
+          "fs_inputs": 117325512,
+          "fs_outputs": 211074968,
+          "minor_faults": 5580594,
+          "major_faults": 29392,
+          "voluntary_ctx": 15677768,
+          "involuntary_ctx": 1057819,
+          "swaps": 0,
+          "max_rss_mib": 9736.49
+        }
+      ],
+      "max_rss_mib": 9736.49
+    },
+    "search_build": {
+      "label": "search_build",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/loop/projects/ol-faithful-ed/openlibrary/tools/build_search.py",
+        "--shards",
+        "8"
+      ],
+      "cwd": "/mnt/loop/projects/ol-faithful-ed/openlibrary",
+      "rc": 0,
+      "seconds": 111.3365,
+      "stdout_tail": "{\n  \"families\": {\n    \"works\": 0,\n    \"authors\": 0,\n    \"books\": 12205092\n  },\n  \"workers\": 8,\n  \"seconds\": 111.268\n}\n",
+      "stderr_tail": "",
+      "user_s": 804.91,
+      "system_s": 19.52,
+      "max_rss_kib": 175100,
+      "fs_inputs": 7183816,
+      "fs_outputs": 39054928,
+      "minor_faults": 462278,
+      "major_faults": 22,
+      "voluntary_ctx": 74967,
+      "involuntary_ctx": 88166,
+      "swaps": 0,
+      "max_rss_mib": 171.0
+    },
+    "sitemaps": {
+      "label": "sitemaps",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/loop/projects/ol-faithful-ed/openlibrary/tools/build_sitemaps.py"
+      ],
+      "cwd": "/mnt/loop/projects/ol-faithful-ed/openlibrary",
+      "rc": 0,
+      "seconds": 8.8059,
+      "stdout_tail": "{\n  \"urls\": 12205100,\n  \"parts\": 262,\n  \"buckets\": 768,\n  \"workers\": 8,\n  \"seconds\": 8.743,\n  \"generated\": \"2026-12-29T06:12:04Z\"\n}\n",
+      "stderr_tail": "",
+      "user_s": 64.83,
+      "system_s": 0.67,
+      "max_rss_kib": 32476,
+      "fs_inputs": 450416,
+      "fs_outputs": 144064,
+      "minor_faults": 146849,
+      "major_faults": 0,
+      "voluntary_ctx": 6365,
+      "involuntary_ctx": 4913,
+      "swaps": 0,
+      "max_rss_mib": 31.71
+    }
+  }
+}

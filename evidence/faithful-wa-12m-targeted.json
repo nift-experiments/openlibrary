@@ -1,0 +1,143 @@
+{
+  "mode": "faithful",
+  "cases": {
+    "home": {
+      "project": "works-and-authors",
+      "targets": 1,
+      "samples": [
+        {
+          "seconds": 0.0438,
+          "max_rss_mib": 11.88,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0087,
+          "max_rss_mib": 12.0,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0085,
+          "max_rss_mib": 12.12,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0087,
+      "median_rss_mib": 12.0
+    },
+    "work_1": {
+      "project": "works-and-authors",
+      "targets": 1,
+      "samples": [
+        {
+          "seconds": 0.0121,
+          "max_rss_mib": 12.06,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0093,
+          "max_rss_mib": 12.18,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0093,
+          "max_rss_mib": 12.06,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0093,
+      "median_rss_mib": 12.06
+    },
+    "author_1": {
+      "project": "works-and-authors",
+      "targets": 1,
+      "samples": [
+        {
+          "seconds": 0.0123,
+          "max_rss_mib": 12.2,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0096,
+          "max_rss_mib": 12.32,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0094,
+          "max_rss_mib": 12.07,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0096,
+      "median_rss_mib": 12.2
+    },
+    "work_10": {
+      "project": "works-and-authors",
+      "targets": 10,
+      "samples": [
+        {
+          "seconds": 0.0328,
+          "max_rss_mib": 12.07,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.013,
+          "max_rss_mib": 12.2,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0124,
+          "max_rss_mib": 12.2,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.013,
+      "median_rss_mib": 12.2
+    },
+    "work_100": {
+      "project": "works-and-authors",
+      "targets": 100,
+      "samples": [
+        {
+          "seconds": 0.1678,
+          "max_rss_mib": 12.39,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0476,
+          "max_rss_mib": 12.54,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0423,
+          "max_rss_mib": 12.14,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0476,
+      "median_rss_mib": 12.39
+    },
+    "work_1000": {
+      "project": "works-and-authors",
+      "targets": 1000,
+      "samples": [
+        {
+          "seconds": 0.9481,
+          "max_rss_mib": 14.22,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.3646,
+          "max_rss_mib": 13.46,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.3607,
+          "max_rss_mib": 13.46,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.3646,
+      "median_rss_mib": 13.46
+    }
+  }
+}

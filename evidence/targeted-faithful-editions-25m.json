@@ -1,0 +1,28 @@
+{
+  "mode": "faithful",
+  "cases": {
+    "edition_1": {
+      "project": "editions",
+      "targets": 1,
+      "samples": [
+        {
+          "seconds": 0.0427,
+          "max_rss_mib": 10.2,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0089,
+          "max_rss_mib": 10.33,
+          "rebuilt": null
+        },
+        {
+          "seconds": 0.0081,
+          "max_rss_mib": 10.58,
+          "rebuilt": null
+        }
+      ],
+      "median_seconds": 0.0089,
+      "median_rss_mib": 10.33
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "mode": "faithful",
+  "noop": {
+    "editions": {
+      "samples": [
+        {
+          "seconds": 24.6274,
+          "max_rss_mib": 1876.91,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 12205093 tracked files are up to date\ntime taken: 24.623433 seconds\n"
+        },
+        {
+          "seconds": 10.6406,
+          "max_rss_mib": 1881.02,
+          "rebuilt": null,
+          "stdout_tail": "\u2713 12205093 tracked files are up to date\ntime taken: 10.635349 seconds\n"
+        }
+      ],
+      "median_seconds": 17.634,
+      "median_rss_mib": 1878.97
+    }
+  },
+  "status": {
+    "editions": {
+      "median_seconds": 7.0563,
+      "median_rss_mib": 1880.11
+    }
+  },
+  "edits": {
+    "1": {
+      "seconds": 31.832,
+      "max_rss_mib": 5251.77,
+      "rebuilt": 1,
+      "stdout_tail": "built books/892/OL11652892M\n    \u21b3 dependency changed: generated/data/records/books/892/OL11652892M.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 31.663784 seconds\n",
+      "total_seconds": 31.8324,
+      "revert": {
+        "seconds": 31.1656,
+        "max_rss_mib": 5255.1,
+        "rebuilt": 1,
+        "stdout_tail": "built books/892/OL11652892M\n    \u21b3 dependency changed: generated/data/records/books/892/OL11652892M.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 30.990624 seconds\n"
+      }
+    },
+    "10": {
+      "seconds": 27.0749,
+      "max_rss_mib": 5251.38,
+      "rebuilt": 10,
+      "stdout_tail": "3/OL1072263M.json\nbuilt books/395/OL10755395M\n    \u21b3 dependency changed: generated/data/records/books/395/OL10755395M.json\nbuilt books/956/OL11303956M\n    \u21b3 dependency changed: generated/data/records/books/956/OL11303956M.json\nbuilt books/640/OL11578640M\n    \u21b3 dependency changed: generated/data/records/books/640/OL11578640M.json\nbuilt books/850/OL11937850M\n    \u21b3 dependency changed: generated/data/records/books/850/OL11937850M.json\nbuilt books/392/OL12158392M\n    \u21b3 dependency changed: generated/data/records/books/392/OL12158392M.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 26.910994 seconds\n",
+      "total_seconds": 27.0751,
+      "revert": {
+        "seconds": 28.054,
+        "max_rss_mib": 5249.86,
+        "rebuilt": 10,
+        "stdout_tail": "3/OL1072263M.json\nbuilt books/395/OL10755395M\n    \u21b3 dependency changed: generated/data/records/books/395/OL10755395M.json\nbuilt books/956/OL11303956M\n    \u21b3 dependency changed: generated/data/records/books/956/OL11303956M.json\nbuilt books/640/OL11578640M\n    \u21b3 dependency changed: generated/data/records/books/640/OL11578640M.json\nbuilt books/850/OL11937850M\n    \u21b3 dependency changed: generated/data/records/books/850/OL11937850M.json\nbuilt books/392/OL12158392M\n    \u21b3 dependency changed: generated/data/records/books/392/OL12158392M.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 27.893684 seconds\n"
+      }
+    },
+    "100": {
+      "seconds": 21.3139,
+      "max_rss_mib": 5250.41,
+      "rebuilt": 100,
+      "stdout_tail": "hanged: generated/data/records/books/955/OL10747955M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/956/OL10459956M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/959/OL11470959M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/984/OL11383984M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/990/OL11478990M.json \u2192 1 file\naffected files: books/325/OL10010325M, books/459/OL10018459M, books/352/OL1006352M, books/595/OL10109595M, books/204/OL10125204M  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 21.15117 seconds\n",
+      "total_seconds": 21.3144,
+      "revert": {
+        "seconds": 16.6644,
+        "max_rss_mib": 5249.82,
+        "rebuilt": 100,
+        "stdout_tail": "anged: generated/data/records/books/955/OL10747955M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/956/OL10459956M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/959/OL11470959M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/984/OL11383984M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/990/OL11478990M.json \u2192 1 file\naffected files: books/325/OL10010325M, books/459/OL10018459M, books/352/OL1006352M, books/595/OL10109595M, books/204/OL10125204M  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 16.511032 seconds\n"
+      }
+    },
+    "1000": {
+      "seconds": 42.0778,
+      "max_rss_mib": 5250.13,
+      "rebuilt": 1000,
+      "stdout_tail": "ed: generated/data/records/books/992/OL10877992M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/993/OL11671993M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/995/OL10083995M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/996/OL11931996M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/999/OL12166999M.json \u2192 1 file\naffected files: books/583/OL10002583M, books/603/OL10017603M, books/459/OL10018459M, books/365/OL10021365M, books/087/OL10022087M  +995 more\n\ud83d\udce6 1000 files rebuilt successfully\ntime taken: 41.932399 seconds\n",
+      "total_seconds": 42.08,
+      "revert": {
+        "seconds": 22.9686,
+        "max_rss_mib": 5255.36,
+        "rebuilt": 1000,
+        "stdout_tail": "ed: generated/data/records/books/992/OL10877992M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/993/OL11671993M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/995/OL10083995M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/996/OL11931996M.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/records/books/999/OL12166999M.json \u2192 1 file\naffected files: books/583/OL10002583M, books/603/OL10017603M, books/459/OL10018459M, books/365/OL10021365M, books/087/OL10022087M  +995 more\n\ud83d\udce6 1000 files rebuilt successfully\ntime taken: 22.812058 seconds\n"
+      }
+    }
+  },
+  "targeted_edit": {
+    "1": {
+      "seconds": 0.0214,
+      "max_rss_mib": 14.75,
+      "rebuilt": null,
+      "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.017788 seconds\n"
+    }
+  },
+  "edit_family": "books"
+}
