@@ -1,0 +1,120 @@
+{
+  "mode": "faithful",
+  "project": "editions",
+  "partition_n": 5,
+  "partition_k": 4,
+  "tag": "editions-p4of5",
+  "stages": {
+    "prepare": 4594.7448,
+    "nift_build": 2658.1789,
+    "search_build": 283.4713,
+    "sitemaps": 21.4944,
+    "verify": 117.7985
+  },
+  "detail": {
+    "prepare": {
+      "label": "prepare",
+      "command": [
+        "/mnt/out/projects/ol-faithful-editions-p4of5/openlibrary/.build/ol-prepare",
+        "prepare",
+        "--root",
+        "/mnt/out/projects/ol-faithful-editions-p4of5/openlibrary",
+        "--mode",
+        "faithful",
+        "--raw",
+        "/mnt/out/raw/ol_dump_2026-11-30",
+        "--redirects-dir",
+        "/mnt/out/raw/ol_dump_2026-11-30",
+        "--projects",
+        "editions",
+        "--workers",
+        "4",
+        "--bucket-workers",
+        "4",
+        "--partitions",
+        "5",
+        "--partition",
+        "4"
+      ],
+      "rc": 0,
+      "seconds": 4594.7448,
+      "stdout_tail": "",
+      "stderr_tail": "[prepare] root=/mnt/out/projects/ol-faithful-editions-p4of5/openlibrary mode=faithful raw=/mnt/out/raw/ol_dump_2026-11-30 workers=4 bucket-workers=4\n[prepare] snapshot redirect/delete maps loaded (25.83s)\n[prepare] authors raw=15635340 prepared=15635340 (119.3s)\n[prepare] works raw=42129289 links=45689756 missing-author=42 (454.7s)\n[prepare] editions raw=57378709 work-links=55677639 author-links=59003635 missing-work=0 missing-author=374 (1181.3s)\n[prepare] work/edition buckets done (2775.2s)\n[prepare] author buckets done (0.0s)\n[prepare] complete: works=0 authors=0 editions=11478273 total=4584.9s\n",
+      "max_rss_kib": 31675436,
+      "max_rss_mib": 30933.04
+    },
+    "nift_build": {
+      "label": "nift_build",
+      "command": [
+        "/root/in/nift-mon.sh",
+        "build",
+        "--all"
+      ],
+      "rc": 0,
+      "seconds": 2658.1789,
+      "stdout_tail": "\ud83d\udce6 11478274 files built successfully\ntime taken: 2653.115941 seconds\n",
+      "stderr_tail": "",
+      "max_rss_kib": 10486296,
+      "max_rss_mib": 10240.52
+    },
+    "search_build": {
+      "label": "search_build",
+      "command": [
+        "python3",
+        "/mnt/out/projects/ol-faithful-editions-p4of5/openlibrary/tools/build_search.py",
+        "--shards",
+        "8"
+      ],
+      "rc": 0,
+      "seconds": 283.4713,
+      "stdout_tail": "{\n  \"families\": {\n    \"works\": 0,\n    \"authors\": 0,\n    \"books\": 11478273\n  },\n  \"workers\": 4,\n  \"seconds\": 283.402\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 174940,
+      "max_rss_mib": 170.84
+    },
+    "sitemaps": {
+      "label": "sitemaps",
+      "command": [
+        "python3",
+        "/mnt/out/projects/ol-faithful-editions-p4of5/openlibrary/tools/build_sitemaps.py"
+      ],
+      "rc": 0,
+      "seconds": 21.4944,
+      "stdout_tail": "{\n  \"urls\": 11478281,\n  \"parts\": 257,\n  \"buckets\": 768,\n  \"workers\": 4,\n  \"seconds\": 21.436,\n  \"generated\": \"2026-12-29T19:55:18Z\"\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 31724,
+      "max_rss_mib": 30.98
+    },
+    "verify": {
+      "label": "verify",
+      "command": [
+        "/mnt/out/projects/ol-faithful-editions-p4of5/openlibrary/.build/ol-prepare",
+        "verify",
+        "--root",
+        ".",
+        "--mode",
+        "faithful",
+        "--walk-outputs",
+        "--partitions",
+        "5",
+        "--partition",
+        "4",
+        "--families",
+        "books",
+        "--workers",
+        "4",
+        "--sample",
+        "120",
+        "--out",
+        "/mnt/out/projects/ol-faithful-editions-p4of5/openlibrary/verification/out/verify-go-editions-p4of5.json"
+      ],
+      "rc": 0,
+      "seconds": 117.7985,
+      "stdout_tail": "",
+      "stderr_tail": "[verify] books routes=11478273 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (80.2s)\n[verify] ok=true checks=6 errors=0 elapsed=117.6s\n",
+      "max_rss_kib": 1855372,
+      "max_rss_mib": 1811.89
+    }
+  },
+  "seconds": 7680.6488
+}

@@ -1,0 +1,190 @@
+{
+  "partitions": {
+    "works-and-authors-p0of5": {
+      "project": "works-and-authors",
+      "partition_k": 0,
+      "counts": {
+        "works": 8423052,
+        "authors": 3128125
+      },
+      "verify_ok": true,
+      "verify_seconds": 134.061,
+      "stages": {
+        "prepare": 4543.1514,
+        "nift_build": 2550.9983,
+        "search_build": 205.3683,
+        "sitemaps": 21.1822,
+        "verify": 134.2219
+      },
+      "build_total_reported": 7457.6594
+    },
+    "works-and-authors-p1of5": {
+      "project": "works-and-authors",
+      "partition_k": 1,
+      "counts": {
+        "works": 8431214,
+        "authors": 3125808
+      },
+      "verify_ok": true,
+      "verify_seconds": 105.817,
+      "stages": {
+        "prepare": 4590.623,
+        "nift_build": 2587.1639,
+        "search_build": 206.7975,
+        "sitemaps": 20.995,
+        "verify": 106.0058
+      },
+      "build_total_reported": 7514.6598
+    },
+    "works-and-authors-p2of5": {
+      "project": "works-and-authors",
+      "partition_k": 2,
+      "counts": {
+        "works": 8421638,
+        "authors": 3126355
+      },
+      "verify_ok": true,
+      "verify_seconds": 134.826,
+      "stages": {
+        "prepare": 4882.8712,
+        "nift_build": 2629.6493,
+        "search_build": 214.5523,
+        "sitemaps": 21.7299,
+        "verify": 134.989
+      },
+      "build_total_reported": 7886.543
+    },
+    "works-and-authors-p3of5": {
+      "project": "works-and-authors",
+      "partition_k": 3,
+      "counts": {
+        "works": 8428866,
+        "authors": 3126200
+      },
+      "verify_ok": true,
+      "verify_seconds": 96.422,
+      "stages": {
+        "nift_build": 2484.7321,
+        "search_build": 195.6299,
+        "sitemaps": 20.237,
+        "verify": 96.5897
+      },
+      "build_total_reported": 2797.1887
+    },
+    "works-and-authors-p4of5": {
+      "project": "works-and-authors",
+      "partition_k": 4,
+      "counts": {
+        "works": 8424519,
+        "authors": 3128852
+      },
+      "verify_ok": true,
+      "verify_seconds": 132.548,
+      "stages": {
+        "nift_build": 2551.6877,
+        "search_build": 205.3992,
+        "sitemaps": 21.0151,
+        "verify": 132.7835
+      },
+      "build_total_reported": 2910.8855
+    },
+    "editions-p0of5": {
+      "project": "editions",
+      "partition_k": 0,
+      "counts": {
+        "books": 11474764
+      },
+      "verify_ok": true,
+      "verify_seconds": 139.535,
+      "stages": {
+        "prepare": 4622.3488,
+        "nift_build": 2668.9583,
+        "search_build": 286.9028,
+        "sitemaps": 21.7217,
+        "verify": 139.7398
+      },
+      "build_total_reported": 7743.859
+    },
+    "editions-p1of5": {
+      "project": "editions",
+      "partition_k": 1,
+      "counts": {
+        "books": 11475209
+      },
+      "verify_ok": true,
+      "verify_seconds": 141.165,
+      "stages": {
+        "prepare": 4747.5249,
+        "nift_build": 2663.3555,
+        "search_build": 293.1918,
+        "sitemaps": 22.1614,
+        "verify": 141.3825
+      },
+      "build_total_reported": 7872.8008
+    },
+    "editions-p2of5": {
+      "project": "editions",
+      "partition_k": 2,
+      "counts": {
+        "books": 11475166
+      },
+      "verify_ok": true,
+      "verify_seconds": 147.785,
+      "stages": {
+        "prepare": 4942.2005,
+        "nift_build": 2730.9856,
+        "search_build": 303.0397,
+        "sitemaps": 22.7452,
+        "verify": 148.006
+      },
+      "build_total_reported": 8151.3185
+    },
+    "editions-p3of5": {
+      "project": "editions",
+      "partition_k": 3,
+      "counts": {
+        "books": 11475297
+      },
+      "verify_ok": true,
+      "verify_seconds": 136.906,
+      "stages": {
+        "prepare": 4472.4504,
+        "nift_build": 2591.0479,
+        "search_build": 275.8302,
+        "sitemaps": 20.8377,
+        "verify": 137.1115
+      },
+      "build_total_reported": 7501.3511
+    },
+    "editions-p4of5": {
+      "project": "editions",
+      "partition_k": 4,
+      "counts": {
+        "books": 11478273
+      },
+      "verify_ok": true,
+      "verify_seconds": 117.588,
+      "stages": {
+        "prepare": 4594.7448,
+        "nift_build": 2658.1789,
+        "search_build": 283.4713,
+        "sitemaps": 21.4944,
+        "verify": 117.7985
+      },
+      "build_total_reported": 7680.6488
+    }
+  },
+  "works_authors_pages": {
+    "works": 42129289,
+    "authors": 15635340
+  },
+  "editions_pages": 57378709,
+  "total_pages": 115143338,
+  "stage_seconds_sum": {
+    "prepare": 37395.91499999999,
+    "nift_build": 26116.757500000003,
+    "search_build": 2470.1830000000004,
+    "sitemaps": 214.11960000000005,
+    "verify": 1288.6282
+  }
+}

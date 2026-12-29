@@ -1,0 +1,120 @@
+{
+  "mode": "faithful",
+  "project": "editions",
+  "partition_n": 5,
+  "partition_k": 1,
+  "tag": "editions-p1of5",
+  "stages": {
+    "prepare": 4747.5249,
+    "nift_build": 2663.3555,
+    "search_build": 293.1918,
+    "sitemaps": 22.1614,
+    "verify": 141.3825
+  },
+  "detail": {
+    "prepare": {
+      "label": "prepare",
+      "command": [
+        "/mnt/out/projects/ol-faithful-editions-p1of5/openlibrary/.build/ol-prepare",
+        "prepare",
+        "--root",
+        "/mnt/out/projects/ol-faithful-editions-p1of5/openlibrary",
+        "--mode",
+        "faithful",
+        "--raw",
+        "/data/raw/ol_dump_2026-11-30",
+        "--redirects-dir",
+        "/data/raw/ol_dump_2026-11-30",
+        "--projects",
+        "editions",
+        "--workers",
+        "4",
+        "--bucket-workers",
+        "4",
+        "--partitions",
+        "5",
+        "--partition",
+        "1"
+      ],
+      "rc": 0,
+      "seconds": 4747.5249,
+      "stdout_tail": "",
+      "stderr_tail": "[prepare] root=/mnt/out/projects/ol-faithful-editions-p1of5/openlibrary mode=faithful raw=/data/raw/ol_dump_2026-11-30 workers=4 bucket-workers=4\n[prepare] snapshot redirect/delete maps loaded (27.14s)\n[prepare] authors raw=15635340 prepared=15635340 (128.0s)\n[prepare] works raw=42129289 links=45689756 missing-author=42 (479.2s)\n[prepare] editions raw=57378709 work-links=55677639 author-links=59003635 missing-work=0 missing-author=374 (1221.7s)\n[prepare] work/edition buckets done (2850.2s)\n[prepare] author buckets done (0.0s)\n[prepare] complete: works=0 authors=0 editions=11475209 total=4737.4s\n",
+      "max_rss_kib": 30510732,
+      "max_rss_mib": 29795.64
+    },
+    "nift_build": {
+      "label": "nift_build",
+      "command": [
+        "/root/in/nift-mon.sh",
+        "build",
+        "--all"
+      ],
+      "rc": 0,
+      "seconds": 2663.3555,
+      "stdout_tail": "\ud83d\udce6 11475210 files built successfully\ntime taken: 2659.926989 seconds\n",
+      "stderr_tail": "",
+      "max_rss_kib": 10473748,
+      "max_rss_mib": 10228.27
+    },
+    "search_build": {
+      "label": "search_build",
+      "command": [
+        "python3",
+        "/mnt/out/projects/ol-faithful-editions-p1of5/openlibrary/tools/build_search.py",
+        "--shards",
+        "8"
+      ],
+      "rc": 0,
+      "seconds": 293.1918,
+      "stdout_tail": "{\n  \"families\": {\n    \"works\": 0,\n    \"authors\": 0,\n    \"books\": 11475209\n  },\n  \"workers\": 4,\n  \"seconds\": 293.125\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 174984,
+      "max_rss_mib": 170.88
+    },
+    "sitemaps": {
+      "label": "sitemaps",
+      "command": [
+        "python3",
+        "/mnt/out/projects/ol-faithful-editions-p1of5/openlibrary/tools/build_sitemaps.py"
+      ],
+      "rc": 0,
+      "seconds": 22.1614,
+      "stdout_tail": "{\n  \"urls\": 11475217,\n  \"parts\": 257,\n  \"buckets\": 768,\n  \"workers\": 4,\n  \"seconds\": 22.1,\n  \"generated\": \"2026-12-29T19:57:34Z\"\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 31212,
+      "max_rss_mib": 30.48
+    },
+    "verify": {
+      "label": "verify",
+      "command": [
+        "/mnt/out/projects/ol-faithful-editions-p1of5/openlibrary/.build/ol-prepare",
+        "verify",
+        "--root",
+        ".",
+        "--mode",
+        "faithful",
+        "--walk-outputs",
+        "--partitions",
+        "5",
+        "--partition",
+        "1",
+        "--families",
+        "books",
+        "--workers",
+        "4",
+        "--sample",
+        "120",
+        "--out",
+        "/mnt/out/projects/ol-faithful-editions-p1of5/openlibrary/verification/out/verify-go-editions-p1of5.json"
+      ],
+      "rc": 0,
+      "seconds": 141.3825,
+      "stdout_tail": "",
+      "stderr_tail": "[verify] books routes=11475209 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (103.7s)\n[verify] ok=true checks=6 errors=0 elapsed=141.2s\n",
+      "max_rss_kib": 1943552,
+      "max_rss_mib": 1898.0
+    }
+  },
+  "seconds": 7872.8008
+}

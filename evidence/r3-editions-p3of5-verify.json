@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "partition_n": 5,
+  "partition_k": 3,
+  "mode": "faithful",
+  "root": ".",
+  "seconds": 136.906,
+  "checks": {
+    "routes_and_files_books": {
+      "bad_urls": 0,
+      "duplicates": 0,
+      "extra_outputs": 0,
+      "missing_contexts": 0,
+      "missing_outputs": 0,
+      "ok": true,
+      "output_check": "directory_walk",
+      "routes": 11475297,
+      "wrong_output_shard": 0,
+      "wrong_partition": 0
+    },
+    "sample_html_and_links": {
+      "contexts_checked": 120,
+      "html_bad": 0,
+      "link_bad": 0,
+      "ok": true
+    },
+    "search_manifest_counts": {
+      "manifest": {
+        "authors": 0,
+        "books": 11475297,
+        "works": 0
+      },
+      "ok": true,
+      "routes": {
+        "books": 11475297
+      }
+    },
+    "sitemap_base": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 8
+    },
+    "sitemap_books": {
+      "extra": 0,
+      "missing": 0,
+      "ok": true,
+      "urls": 11475297
+    },
+    "tracked_editions": {
+      "base_entries": 1,
+      "duplicate_tracked": 0,
+      "extra_in_tracked_books": 0,
+      "missing_in_tracked_books": 0,
+      "ok": true,
+      "tracked_books": 11475297,
+      "unknown": 0
+    }
+  },
+  "errors": []
+}

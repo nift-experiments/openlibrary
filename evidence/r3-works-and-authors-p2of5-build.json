@@ -1,0 +1,120 @@
+{
+  "mode": "faithful",
+  "project": "works-and-authors",
+  "partition_n": 5,
+  "partition_k": 2,
+  "tag": "works-and-authors-p2of5",
+  "stages": {
+    "prepare": 4882.8712,
+    "nift_build": 2629.6493,
+    "search_build": 214.5523,
+    "sitemaps": 21.7299,
+    "verify": 134.989
+  },
+  "detail": {
+    "prepare": {
+      "label": "prepare",
+      "command": [
+        "/mnt/out/projects/ol-faithful-works-and-authors-p2of5/openlibrary/.build/ol-prepare",
+        "prepare",
+        "--root",
+        "/mnt/out/projects/ol-faithful-works-and-authors-p2of5/openlibrary",
+        "--mode",
+        "faithful",
+        "--raw",
+        "/mnt/out/raw/ol_dump_2026-11-30",
+        "--redirects-dir",
+        "/mnt/out/raw/ol_dump_2026-11-30",
+        "--projects",
+        "works-and-authors",
+        "--workers",
+        "4",
+        "--bucket-workers",
+        "4",
+        "--partitions",
+        "5",
+        "--partition",
+        "2"
+      ],
+      "rc": 0,
+      "seconds": 4882.8712,
+      "stdout_tail": "",
+      "stderr_tail": "[prepare] root=/mnt/out/projects/ol-faithful-works-and-authors-p2of5/openlibrary mode=faithful raw=/mnt/out/raw/ol_dump_2026-11-30 workers=4 bucket-workers=4\n[prepare] snapshot redirect/delete maps loaded (27.77s)\n[prepare] authors raw=15635340 prepared=15635340 (134.1s)\n[prepare] works raw=42129289 links=45689756 missing-author=42 (498.3s)\n[prepare] editions raw=57378709 work-links=55677639 author-links=59003635 missing-work=0 missing-author=374 (1220.3s)\n[prepare] work/edition buckets done (2457.0s)\n[prepare] author buckets done (500.0s)\n[prepare] complete: works=8421638 authors=3126355 editions=0 total=4873.1s\n",
+      "max_rss_kib": 33257920,
+      "max_rss_mib": 32478.44
+    },
+    "nift_build": {
+      "label": "nift_build",
+      "command": [
+        "/root/in/nift-mon.sh",
+        "build",
+        "--all"
+      ],
+      "rc": 0,
+      "seconds": 2629.6493,
+      "stdout_tail": "\ud83d\udce6 11548000 files built successfully\ntime taken: 2629.029747 seconds\n",
+      "stderr_tail": "",
+      "max_rss_kib": 10560104,
+      "max_rss_mib": 10312.6
+    },
+    "search_build": {
+      "label": "search_build",
+      "command": [
+        "python3",
+        "/mnt/out/projects/ol-faithful-works-and-authors-p2of5/openlibrary/tools/build_search.py",
+        "--shards",
+        "8"
+      ],
+      "rc": 0,
+      "seconds": 214.5523,
+      "stdout_tail": "{\n  \"families\": {\n    \"works\": 8421638,\n    \"authors\": 3126355,\n    \"books\": 0\n  },\n  \"workers\": 4,\n  \"seconds\": 214.464\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 175844,
+      "max_rss_mib": 171.72
+    },
+    "sitemaps": {
+      "label": "sitemaps",
+      "command": [
+        "python3",
+        "/mnt/out/projects/ol-faithful-works-and-authors-p2of5/openlibrary/tools/build_sitemaps.py"
+      ],
+      "rc": 0,
+      "seconds": 21.7299,
+      "stdout_tail": "{\n  \"urls\": 11548001,\n  \"parts\": 513,\n  \"buckets\": 768,\n  \"workers\": 4,\n  \"seconds\": 21.662,\n  \"generated\": \"2026-12-29T17:23:32Z\"\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 27400,
+      "max_rss_mib": 26.76
+    },
+    "verify": {
+      "label": "verify",
+      "command": [
+        "/mnt/out/projects/ol-faithful-works-and-authors-p2of5/openlibrary/.build/ol-prepare",
+        "verify",
+        "--root",
+        ".",
+        "--mode",
+        "faithful",
+        "--walk-outputs",
+        "--partitions",
+        "5",
+        "--partition",
+        "2",
+        "--families",
+        "works,authors",
+        "--workers",
+        "4",
+        "--sample",
+        "120",
+        "--out",
+        "/mnt/out/projects/ol-faithful-works-and-authors-p2of5/openlibrary/verification/out/verify-go-works-and-authors-p2of5.json"
+      ],
+      "rc": 0,
+      "seconds": 134.989,
+      "stdout_tail": "",
+      "stderr_tail": "[verify] works routes=8421638 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (82.5s)\n[verify] authors routes=3126355 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (96.2s)\n[verify] ok=true checks=8 errors=0 elapsed=134.8s\n",
+      "max_rss_kib": 2041960,
+      "max_rss_mib": 1994.1
+    }
+  },
+  "seconds": 7886.543
+}

@@ -1,0 +1,94 @@
+{
+  "mode": "faithful",
+  "project": "works-and-authors",
+  "partition_n": 5,
+  "partition_k": 3,
+  "tag": "works-and-authors-p3of5",
+  "stages": {
+    "nift_build": 2484.7321,
+    "search_build": 195.6299,
+    "sitemaps": 20.237,
+    "verify": 96.5897
+  },
+  "detail": {
+    "prepare": {
+      "max_rss_kib": 32991916,
+      "max_rss_mib": 32218.67,
+      "seconds": null,
+      "note": "completed before Nift invocation; prepare timing retained in prepare-log timestamps"
+    },
+    "nift_build": {
+      "label": "nift_build",
+      "command": [
+        "/root/in/nift-mon.sh",
+        "build",
+        "--all"
+      ],
+      "rc": 0,
+      "seconds": 2484.7321,
+      "stdout_tail": "\ud83d\udce6 11555073 files built successfully\ntime taken: 2482.467398 seconds\n",
+      "stderr_tail": "",
+      "max_rss_kib": 10525184,
+      "max_rss_mib": 10278.5
+    },
+    "search_build": {
+      "label": "search_build",
+      "command": [
+        "python3",
+        "/mnt/out/projects/ol-faithful-works-and-authors-p3of5/openlibrary/tools/build_search.py",
+        "--shards",
+        "8"
+      ],
+      "rc": 0,
+      "seconds": 195.6299,
+      "stdout_tail": "{\n  \"families\": {\n    \"works\": 8428866,\n    \"authors\": 3126200,\n    \"books\": 0\n  },\n  \"workers\": 4,\n  \"seconds\": 195.555\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 175496,
+      "max_rss_mib": 171.38
+    },
+    "sitemaps": {
+      "label": "sitemaps",
+      "command": [
+        "python3",
+        "/mnt/out/projects/ol-faithful-works-and-authors-p3of5/openlibrary/tools/build_sitemaps.py"
+      ],
+      "rc": 0,
+      "seconds": 20.237,
+      "stdout_tail": "{\n  \"urls\": 11555074,\n  \"parts\": 513,\n  \"buckets\": 768,\n  \"workers\": 4,\n  \"seconds\": 20.182,\n  \"generated\": \"2026-12-29T17:24:43Z\"\n}\n",
+      "stderr_tail": "",
+      "max_rss_kib": 27468,
+      "max_rss_mib": 26.82
+    },
+    "verify": {
+      "label": "verify",
+      "command": [
+        "/mnt/out/projects/ol-faithful-works-and-authors-p3of5/openlibrary/.build/ol-prepare",
+        "verify",
+        "--root",
+        ".",
+        "--mode",
+        "faithful",
+        "--walk-outputs",
+        "--partitions",
+        "5",
+        "--partition",
+        "3",
+        "--families",
+        "works,authors",
+        "--workers",
+        "4",
+        "--sample",
+        "120",
+        "--out",
+        "/mnt/out/projects/ol-faithful-works-and-authors-p3of5/openlibrary/verification/out/verify-go-works-and-authors-p3of5.json"
+      ],
+      "rc": 0,
+      "seconds": 96.5897,
+      "stdout_tail": "",
+      "stderr_tail": "[verify] works routes=8428866 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (48.3s)\n[verify] authors routes=3126200 missing_ctx=0 missing_out=0 extra_out=0 bad_shard=0 dup=0 (59.7s)\n[verify] ok=true checks=8 errors=0 elapsed=96.4s\n",
+      "max_rss_kib": 2047256,
+      "max_rss_mib": 1999.27
+    }
+  },
+  "seconds": 2797.1887
+}
